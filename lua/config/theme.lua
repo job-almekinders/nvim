@@ -1,5 +1,12 @@
 -- This helps with easier changing of my theme.
 
+-- Accent per theme, the same colour as the active tmux tab.
+local ACCENTS = {
+  gruvbox = "#d8a657",
+  ["gruvbox-light"] = "#b16286",
+  catppuccin = "#f4dbd6",
+}
+
 local M = {}
 
 local function trim(s)
@@ -52,6 +59,11 @@ function M.nvim_background()
   end
 
   return "dark"
+end
+
+--- Return the accent colour of the current theme as a hex string.
+function M.accent()
+  return ACCENTS[M.name]
 end
 
 return M
