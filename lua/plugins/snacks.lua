@@ -7,7 +7,12 @@ return {
     bigfile = { enabled = true },
     dashboard = { enabled = true },
     explorer = { enabled = true },
-    image = { enabled = true },
+    -- In tmux, snacks.image asks tmux for the terminal's name. Where nvim can't reach tmux (a sandbox, such as
+    -- omp's), it asks the terminal instead, and tmux types the reply (e.g. "ghostty 1.4.0) into the buffer.
+    image = {
+      enabled = not vim.env.TMUX
+        or vim.system({ "tmux", "show", "-gv", "extended-keys" }):wait().code == 0,
+    },
     indent = { enabled = true },
     input = { enabled = true },
     picker = {
